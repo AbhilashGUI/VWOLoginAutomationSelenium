@@ -1,0 +1,45 @@
+
+pipeline {
+    agent any
+
+    tools {
+        jdk 'Jdk_21'
+        maven 'Maven-3.10.3'
+    }
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                echo 'Checking out Selenium Automation Framework'
+            }
+        }
+
+        stage('Verify Java and Maven') {
+            steps {
+                bat 'java -version'
+                bat 'mvn -version'
+            }
+        }
+
+        stage('Execute Selenium Tests') {
+            steps {
+                bat 'mvn clean test -Dsurefire.suiteXmlFiles=testng.xml'
+            }
+        }
+    }
+
+    post {
+        always {
+            echo 'Selenium Jenkins pipeline execution completed.'
+        }
+
+        success {
+            echo 'Selenium automation execution passed.'
+        }
+
+        failure {
+            echo 'Selenium automation execution failed. Please check TestNG results.'
+        }
+    }
+}
