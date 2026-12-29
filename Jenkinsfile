@@ -57,4 +57,4 @@ pipeline {
             echo 'Selenium automation execution failed. Please check TestNG and Allure reports.'
         }
     }
-
+}
