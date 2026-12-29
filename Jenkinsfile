@@ -31,6 +31,21 @@ pipeline {
 
     post {
         always {
+            echo 'Publishing TestNG results...'
+
+            testNG(
+                reportFilenamePattern: '**/target/surefire-reports/testng-results.xml',
+                showFailedBuilds: true
+            )
+
+            echo 'Publishing Allure report...'
+
+            allure(
+                includeProperties: false,
+                jdk: '',
+                results: [[path: 'allure-results']]
+            )
+
             echo 'Selenium Jenkins pipeline execution completed.'
         }
 
@@ -39,7 +54,7 @@ pipeline {
         }
 
         failure {
-            echo 'Selenium automation execution failed. Please check TestNG results.'
+            echo 'Selenium automation execution failed. Please check TestNG and Allure reports.'
         }
     }
-}
+
