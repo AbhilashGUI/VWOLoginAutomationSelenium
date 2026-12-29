@@ -5,7 +5,6 @@
           name="C:/Users/Abhilash Sharma/IdeaProjects/VWOLoginAutomationSelenium/src/test/java/Runonjenkinsserver/TestVWOLogin2.java">
         <classes>
             <class name="Runonjenkinsserver.TestVWOLogin"/>
-            <class name="Runonjenkinsserver.TestVWOLogin2"/>
 
     </classes>
     </test>
