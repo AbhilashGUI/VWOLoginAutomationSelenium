@@ -4,7 +4,7 @@
     <test verbose="2" preserve-order="true"
           name="C:/Users/Abhilash Sharma/IdeaProjects/VWOLoginAutomationSelenium/src/test/java/Runonjenkinsserver/TestVWOLogin2.java">
         <classes>
-            <class name="Runonjenkinsserver.TestVWOLogin2"/>
+            <class name="Runonjenkinsserver.TestVWOLogin"/>
 
     </classes>
     </test>

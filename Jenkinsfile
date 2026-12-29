@@ -21,6 +21,12 @@ pipeline {
                 bat 'mvn -version'
             }
         }
+        stage('Clean Previous Allure Results') {
+            steps {
+                echo 'Cleaning previous Allure results...'
+                bat 'if exist allure-results rmdir /s /q allure-results'
+            }
+        }
 
         stage('Execute Selenium Tests') {
             steps {
@@ -28,6 +34,7 @@ pipeline {
             }
         }
     }
+
 
     post {
         always {
