@@ -31,7 +31,6 @@ public class TestVWOLogin {
     public void setUp() {
         options = new ChromeOptions();
         options.addArguments("--start-maximized");
-        options.addArguments("--headless=new");
         driver = new ChromeDriver(options);
 //        driver.manage().timeouts().implicitlyWait(10, TimeUnit.SECONDS) ;
     }
