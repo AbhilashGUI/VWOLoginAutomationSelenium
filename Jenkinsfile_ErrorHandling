@@ -1,0 +1,77 @@
+
+pipeline {
+    agent any
+
+    tools {
+        jdk 'Jdk_21'
+        maven 'Maven-3.10.3'
+    }
+
+    stages {
+        stage('Verify Java and Maven') {
+            steps {
+                bat 'java -version'
+                bat 'mvn -version'
+            }
+        }
+
+        stage('Clean Previous Allure Results') {
+            steps {
+                echo 'Cleaning previous Allure results...'
+                bat 'if exist allure-results rmdir /s /q allure-results'
+            }
+        }
+
+        stage('Execute Selenium Tests') {
+            steps {
+                catchError(
+                    buildResult: 'UNSTABLE',
+                    stageResult: 'FAILURE',
+                    message: 'Selenium automation tests failed.'
+                ) {
+                    bat 'mvn clean test -Dsurefire.suiteXmlFiles=testng.xml'
+                }
+            }
+        }
+
+        stage('Failure Handling Demonstration') {
+            steps {
+                echo 'Pipeline continued after the Selenium test failure.'
+                echo 'Preparing to publish test execution reports.'
+            }
+        }
+    }
+
+    post {
+        always {
+            echo 'Publishing TestNG results...'
+
+            testNG(
+                reportFilenamePattern: '**/target/surefire-reports/testng-results.xml',
+                showFailedBuilds: true
+            )
+
+            echo 'Publishing Allure report...'
+
+            allure(
+                includeProperties: false,
+                jdk: '',
+                results: [[path: 'allure-results']]
+            )
+
+            echo 'Selenium pipeline execution completed.'
+        }
+
+        success {
+            echo 'Selenium automation execution passed.'
+        }
+
+        unstable {
+            echo 'Selenium automation execution completed with test failures.'
+        }
+
+        failure {
+            echo 'Pipeline encountered a critical execution failure.'
+        }
+    }
+}
